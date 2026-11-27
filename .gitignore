@@ -1,0 +1,32 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# IDEs and editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Secrets and local configuration — never commit real credentials
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+.claude/settings.local.json
+
+# Test results and coverage
+TestResults/
+*.trx
+coverage*/
+
+# Node (web client)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

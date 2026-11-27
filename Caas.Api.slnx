@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="Caas.Abstractions/Caas.Abstractions.csproj" Id="fc03381c-beb2-4b37-b72f-ef3f8bf5deb6" />
+  <Project Path="Caas.Api/Caas.Api.csproj" />
+  <Project Path="Caas.Application/Caas.Application.csproj" />
+  <Project Path="Caas.Domain/Caas.Domain.csproj" />
+  <Project Path="Caas.Infrastructure/Caas.Infrastructure.csproj" Id="3c7a790f-43f8-4145-bbe5-9bee65722e03" />
+  <Project Path="Caas.Tests/Caas.Tests.csproj" />
+</Solution>

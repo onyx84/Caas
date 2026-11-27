@@ -1,0 +1,62 @@
+@Caas.Api_HostAddress = http://localhost:5074
+# Seeded users (Development): alice, bob (Acme Corporation), carol (Globex Corporation).
+# Their password is Seed:UserPassword in appsettings.Development.json.
+@userName = alice
+@password = Caas-Dev-Passw0rd!
+
+### Log in (user name or email)
+# @name login
+POST {{Caas.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "{{userName}}", "password": "{{password}}" }
+
+### Current user and organization
+GET {{Caas.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Exchange the refresh token for a new pair (the old refresh token becomes invalid)
+POST {{Caas.Api_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "{{login.response.body.$.refreshToken}}" }
+
+### Log out (revokes the refresh token)
+POST {{Caas.Api_HostAddress}}/api/auth/logout
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "refreshToken": "{{login.response.body.$.refreshToken}}" }
+
+### Conversations: contacts and rooms with unread counts, most recent first
+# Contacts = your organization's members + external users granted to it (+ members of orgs that granted you)
+#            + anyone outside those you already have a 1:1 room with (shown isArchived=true once unreachable).
+# roomId is null for a contact you have not messaged yet. Seed: carol (Globex) is an external user of Acme.
+GET {{Caas.Api_HostAddress}}/api/conversations
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Room history (newest page; add ?before=<messageId> to page back, ?after=<messageId> to catch up, &limit=1..200)
+# The seeded group room "Acme & Globex" contains alice, bob and carol.
+@roomId = 30000000-0000-0000-0000-000000000001
+GET {{Caas.Api_HostAddress}}/api/rooms/{{roomId}}/messages?limit=50
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Mark a room read up to a message (an empty body marks everything read)
+POST {{Caas.Api_HostAddress}}/api/rooms/{{roomId}}/read
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "messageId": null }
+
+###
+# Real-time chat is a SignalR hub: {{Caas.Api_HostAddress}}/hubs/chat?access_token=<accessToken>
+#   Client flow:
+#     1. Connect, then GET /api/conversations for your contacts and rooms.
+#     2. For each room call SyncMessages(roomId, lastSeenMessageId | null) to catch up on what you missed.
+#     3. Listen for "MessageReceived" (ChatMessageDto) — it arrives for every room you are in, including rooms
+#        created after you connected. De-duplicate by messageId: sync and live delivery can overlap.
+#     4. Send to a room with SendMessage(roomId, content), or to a contact with
+#        SendDirectMessage(userId, content) — the first one creates the 1:1 room.
+#        Both return { chatRoomId, messageId, error, isAccepted }.
+#     5. Call MarkAsRead(roomId, messageId | null) as the user reads, to clear unread counts.
+#   Archived rooms (isArchived=true) are read-only: sends are rejected.
