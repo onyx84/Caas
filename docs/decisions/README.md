@@ -22,3 +22,6 @@ Architecture Decision Records (ADRs) for CaaS: one file per decision, explaining
 | [0014](0014-unread-counts-via-read-cursor.md) | Unread counts from a per-member read cursor | Accepted | 2026-11-27 |
 | [0015](0015-not-found-for-non-members.md) | Non-members get 404, not 403 | Accepted | 2026-11-27 |
 | [0016](0016-idempotent-development-seed.md) | Idempotent development seed with fixed ids | Accepted | 2026-11-27 |
+| [0017](0017-react-web-client-in-caas-web.md) | React + TypeScript web client in `caas-web/`, built with Vite | Accepted | 2026-12-01 |
+| [0018](0018-config-driven-cors-for-browser-clients.md) | Config-driven CORS policy for browser clients | Accepted | 2026-12-01 |
+| [0019](0019-web-client-session-in-sessionstorage-with-proactive-refresh.md) | Web client keeps tokens in sessionStorage and refreshes proactively | Accepted | 2026-12-01 |

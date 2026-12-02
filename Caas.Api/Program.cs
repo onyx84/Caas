@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Caas.Api.Auth;
+using Caas.Api.Cors;
 using Caas.Api.Features.Chat;
 using Caas.Application;
 using Caas.Infrastructure;
@@ -16,6 +17,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddCaasAuthorization();
+builder.Services.AddBrowserClientCors(builder.Configuration);
 
 var app = builder.Build();
 
@@ -25,6 +27,7 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
+app.UseBrowserClientCors(app.Configuration);
 app.UseAuthentication();
 app.UseAuthorization();
 
